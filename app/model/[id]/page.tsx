@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers' 
 import { notFound } from 'next/navigation' 
 import DownloadButton from './DownloadButton'
+import TipButton from './TipButton'
 
 // Die Typisierung für params wurde auf ein Promise angepasst (Next.js 15 Standard)
 export default async function ModelPage({ params }: { params: Promise<{ id: string }> }) { 
@@ -56,6 +57,7 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
           )}
           
           <DownloadButton modelId={model.id} fileUrl={model.file_url} />
+          <TipButton modelTitle={model.title} />
         </div>
       </div>
     </main>
